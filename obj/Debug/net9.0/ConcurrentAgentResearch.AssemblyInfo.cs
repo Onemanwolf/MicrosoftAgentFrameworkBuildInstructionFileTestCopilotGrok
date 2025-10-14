@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConcurrentAgentResearch")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a85d8c43a151c87dd98c610bb22669c2e00b26d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConcurrentAgentResearch")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConcurrentAgentResearch")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

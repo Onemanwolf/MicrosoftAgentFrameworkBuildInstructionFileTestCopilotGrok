@@ -10,9 +10,9 @@ This document provides comprehensive instructions to build a **concurrent multi-
 
 ### Common Error: "The type or namespace name 'Workflows' does not exist"
 
-**You're using the WRONG PACKAGE:** `Microsoft.Agents.AI`
+**You're using an INCOMPLETE PACKAGE SET**
 
-The Microsoft Agent Framework SDK has **split into TWO separate packages**:
+The Microsoft Agent Framework uses a **modular architecture** with specialized packages:
 1. `Microsoft.Agents.AI.OpenAI` - For OpenAI integration and ChatClientAgent
 2. `Microsoft.Agents.AI.Workflows` - For WorkflowBuilder, ReflectingExecutor, etc.
 
@@ -21,7 +21,7 @@ The Microsoft Agent Framework SDK has **split into TWO separate packages**:
 2. Create new `.csproj` using **Option B** in Step 1 below (exact .csproj provided)
 3. Run: `dotnet clean && rm -rf obj bin && dotnet restore && dotnet build`
 
-**Why this happens:** You may have used `dotnet add package Microsoft.Agents.AI` which is the OLD monolithic package. The new split packages are required.
+**Why this happens:** You need BOTH packages. Installing only one package (like `Microsoft.Agents.AI` or `Microsoft.Agents.AI.OpenAI` alone) won't provide all the required APIs.
 
 ### ❌ WRONG Packages (Don't use these):
 ```xml
@@ -37,7 +37,7 @@ The Microsoft Agent Framework SDK has **split into TWO separate packages**:
 <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.0-rc.1.25451.107" />
 ```
 
-**The APIs DO EXIST** - They're in the `Microsoft.Agents.AI.Workflows` package, not `Microsoft.Agents.AI`.
+**The workflow APIs exist in the specialized `Microsoft.Agents.AI.Workflows` package** - you must install it separately.
 
 ---
 
@@ -107,6 +107,7 @@ Using wrong packages will cause namespace errors like "The type or namespace nam
 - `Microsoft.Agents.AI.OpenAI` - Contains OpenAI-specific agent implementations
 - `Microsoft.Agents.AI.Workflows` - Contains workflow orchestration (WorkflowBuilder, executors, etc.)
 - Use exact version numbers to ensure compatibility
+- **Check for updates:** These instructions use version `1.0.0-preview.251002.1`. Check [NuGet.org](https://www.nuget.org/packages/Microsoft.Agents.AI.OpenAI) for newer preview versions
 
 ---
 
@@ -228,7 +229,8 @@ The correct path is `Workflows\Executors` (with backslash separator), not `Workf
 This implements the **Microsoft .NET SDK for MCP** pattern using `StdioClientTransport` to connect to the Brave Search MCP server.
 
 **Official Documentation:**
-- https://github.com/microsoft/mcp-dotnet
+- https://github.com/modelcontextprotocol/csharp-sdk (Official C# SDK for MCP)
+- https://github.com/microsoft/mcp-dotnet-samples (Microsoft MCP samples)
 - https://modelcontextprotocol.io/introduction
 
 ```csharp
@@ -674,7 +676,9 @@ public static class McpResearchTools
 This executor distributes queries to multiple agents concurrently (fan-out pattern).
 
 **Official Documentation:**
-- https://learn.microsoft.com/en-us/agent-framework/workflows/concurrent-workflows
+- https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
+- https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/using-agents?pivots=programming-language-csharp
+- https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.ichatclient?view=net-9.0-pp
 
 **CRITICAL:** Must implement `IMessageHandler<TurnToken>` to trigger AI model invocation!
 
@@ -889,8 +893,8 @@ internal sealed class ConcurrentAggregationExecutor() :
 This orchestrates the concurrent agents and maintains conversation history.
 
 **Official Documentation:**
-- https://learn.microsoft.com/en-us/agent-framework/workflows/workflow-builder
-- https://learn.microsoft.com/en-us/agent-framework/agents/function-tools
+- https://learn.microsoft.com/en-us/agent-framework/tutorials/workflows/simple-sequential-workflow
+- https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
 
 ```csharp
 using System;
@@ -1074,7 +1078,7 @@ REMEMBER: Always search first, then write. No exceptions. Do not answer without 
         aggregationExecutor.SetExpectedAgentCount(_agentCount);
 
         // MANDATORY: Build workflow using WorkflowBuilder with fan-out/fan-in pattern
-        // Official documentation: https://learn.microsoft.com/en-us/agent-framework/workflows/workflow-builder
+        // Official documentation: https://learn.microsoft.com/en-us/agent-framework/tutorials/workflows/simple-sequential-workflow
         return new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [primaryResearcher, secondaryResearcher])
             .AddFanInEdge(aggregationExecutor, sources: [primaryResearcher, secondaryResearcher])
@@ -1508,11 +1512,9 @@ exit       # Exits the chatbot
 
 #### Error: "The type or namespace name 'Workflows' does not exist"
 
-**Cause:** Using wrong NuGet packages (`Microsoft.Agents.AI` instead of `Microsoft.Agents.AI.Workflows`).
+**Cause:** Using an incomplete package set or missing the specialized workflow package.
 
-**Why This Happens:** The Microsoft Agent Framework SDK split from a monolithic package into separate packages:
-- OLD: `Microsoft.Agents.AI` (contains basic agents but NO workflows)
-- NEW: `Microsoft.Agents.AI.OpenAI` + `Microsoft.Agents.AI.Workflows` (split packages)
+**Why This Happens:** The Microsoft Agent Framework uses modular architecture with specialized packages. You need the right combination:
 
 **What Each Package Contains:**
 
@@ -1538,8 +1540,9 @@ exit       # Exits the chatbot
 
 NOT:
 ```xml
-<!-- WRONG - Old monolithic package without Workflows namespace -->
-<PackageReference Include="Microsoft.Agents.AI" Version="1.0.0-preview.*" />
+<!-- INCOMPLETE - Missing the Workflows package -->
+<PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.0.0-preview.251002.1" />
+<!-- ⚠️ Without Microsoft.Agents.AI.Workflows, you won't have WorkflowBuilder, etc. -->
 ```
 
 **Verification:** After fixing, verify with `dotnet list package`:
@@ -1600,13 +1603,14 @@ dotnet add package Microsoft.Agents.AI.Workflows --version 1.0.0-preview.251002.
 <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.0-rc.1.25451.107" />
 ```
 
-**Mistake 3: Adding packages via dotnet CLI without exact versions**
+**Mistake 3: Installing only one package**
 ```bash
-# WRONG - This adds the old monolithic package
-dotnet add package Microsoft.Agents.AI
+# INCOMPLETE - Missing the Workflows package
+dotnet add package Microsoft.Agents.AI.OpenAI --version 1.0.0-preview.251002.1
 
-# CORRECT - Manually create .csproj with exact packages
-# Use Option B in Step 1 above
+# CORRECT - Install BOTH packages or use Option B (manual .csproj)
+dotnet add package Microsoft.Agents.AI.OpenAI --version 1.0.0-preview.251002.1
+dotnet add package Microsoft.Agents.AI.Workflows --version 1.0.0-preview.251002.1
 ```
 
 #### Quick Fix: Clean and Restore
@@ -1806,10 +1810,11 @@ Aggregated Response
 ### Official Documentation
 
 - **Microsoft Agent Framework:** https://learn.microsoft.com/en-us/agent-framework/
-- **Concurrent Workflows:** https://learn.microsoft.com/en-us/agent-framework/workflows/concurrent-workflows
-- **Workflow Builder:** https://learn.microsoft.com/en-us/agent-framework/workflows/workflow-builder
-- **Function Tools:** https://learn.microsoft.com/en-us/agent-framework/agents/function-tools
-- **Microsoft MCP .NET SDK:** https://github.com/microsoft/mcp-dotnet
+- **Run Agent Tutorial:** https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
+- **Using Agents in Workflows:** https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/using-agents?pivots=programming-language-csharp
+- **IChatClient API:** https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.ichatclient?view=net-9.0-pp
+- **MCP C# SDK:** https://github.com/modelcontextprotocol/csharp-sdk (Official C# SDK)
+- **Microsoft MCP Samples:** https://github.com/microsoft/mcp-dotnet-samples
 - **MCP Protocol:** https://modelcontextprotocol.io/introduction
 - **Brave Search MCP Server:** https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search
 - **OpenAI API:** https://platform.openai.com/docs
@@ -1881,21 +1886,25 @@ For a guaranteed working configuration, use this exact `.csproj` file:
 | Microsoft.Extensions.Configuration | 10.0.0-rc.1.25451.107 | 9.0.0 | Package downgrade error |
 | OpenAI | 2.5.0 | 2.1.0 | Missing newer APIs |
 
-**Rule of thumb:** If you see "The type or namespace name 'Workflows' does not exist", you're using the wrong Agent Framework package.
+**Rule of thumb:** If you see "The type or namespace name 'Workflows' does not exist", you're using an incomplete package set.
+
+**Note on versions:** These instructions use `1.0.0-preview.251002.1`. Newer preview versions may be available. Check [NuGet.org](https://www.nuget.org/packages/Microsoft.Agents.AI.OpenAI) for updates.
 
 ---
 
-## Important Note About Package Evolution
+## Important Note About Package Architecture
 
 **Why some might think "these APIs don't exist":**
 
-The Microsoft Agent Framework SDK underwent a significant restructuring, splitting from:
-- **Old structure:** Single `Microsoft.Agents.AI` package (monolithic)
-- **New structure:** Split into `Microsoft.Agents.AI.OpenAI` + `Microsoft.Agents.AI.Workflows`
+The Microsoft Agent Framework uses a **modular architecture** with specialized packages:
+- `Microsoft.Agents.AI` - Core agent functionality
+- `Microsoft.Agents.AI.OpenAI` - OpenAI-specific implementations
+- `Microsoft.Agents.AI.Workflows` - Workflow orchestration (WorkflowBuilder, executors, etc.)
+- `Microsoft.Agents.AI.Hosting` - Hosting infrastructure
 
-**Common mistake:** Using `dotnet add package Microsoft.Agents.AI` which adds the OLD monolithic package that doesn't contain the Workflows namespace. This leads to compiler errors claiming the APIs don't exist.
+**Common mistake:** Installing only one package (e.g., just `Microsoft.Agents.AI.OpenAI`) and expecting all APIs to be available. This leads to compiler errors like "The type or namespace name 'Workflows' does not exist."
 
-**Reality:** All the APIs (WorkflowBuilder, ReflectingExecutor, IMessageHandler, TurnToken, etc.) DO exist and are fully functional - they're just in the `Microsoft.Agents.AI.Workflows` package now.
+**Reality:** All the APIs (WorkflowBuilder, ReflectingExecutor, IMessageHandler, TurnToken, etc.) DO exist and are fully functional - they're in specialized packages that must be installed together.
 
 **Proof:** This exact BUILD_INSTRUCTIONS.md was generated from a working, tested implementation located at:
 ```
@@ -1905,9 +1914,9 @@ C:\Users\timot\source\repos\AgentFramework\ConcurrentAgentResearch\
 The project builds and runs successfully with the package configuration shown above. Every code sample in this document is taken from the actual working source code.
 
 **Bottom line:** If you encounter namespace errors:
-1. It's NOT that the APIs don't exist
-2. It's that you're using the wrong NuGet package
-3. Solution: Use Option B in Step 1 to create the correct .csproj file
+1. The APIs DO exist - they're in specialized packages
+2. You need to install the complete package set for your scenario
+3. Solution: Use Option B in Step 1 to create the correct .csproj file with all required packages
 
 ---
 

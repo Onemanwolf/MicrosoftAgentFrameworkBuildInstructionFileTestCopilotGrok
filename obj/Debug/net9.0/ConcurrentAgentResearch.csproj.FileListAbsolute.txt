@@ -65,3 +65,4 @@ C:\Users\timot\source\repos\MicrosoftAgentFrameworkBuildInstructionFileTestCopil
 C:\Users\timot\source\repos\MicrosoftAgentFrameworkBuildInstructionFileTestCopilotGrok\obj\Debug\net9.0\ConcurrentAgentResearch.pdb
 C:\Users\timot\source\repos\MicrosoftAgentFrameworkBuildInstructionFileTestCopilotGrok\obj\Debug\net9.0\ConcurrentAgentResearch.genruntimeconfig.cache
 C:\Users\timot\source\repos\MicrosoftAgentFrameworkBuildInstructionFileTestCopilotGrok\obj\Debug\net9.0\ref\ConcurrentAgentResearch.dll
+C:\Users\timot\source\repos\MicrosoftAgentFrameworkBuildInstructionFileTestCopilotGrok\obj\Debug\net9.0\ConcurrentAgentResearch.sourcelink.json
