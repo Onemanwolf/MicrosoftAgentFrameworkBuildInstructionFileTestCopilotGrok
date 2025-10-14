@@ -676,6 +676,7 @@ public static class McpResearchTools
 This executor distributes queries to multiple agents concurrently (fan-out pattern).
 
 **Official Documentation:**
+- https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/concurrent?pivots=programming-language-csharp (Concurrent Orchestration - Fan-Out/Fan-In)
 - https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
 - https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/using-agents?pivots=programming-language-csharp
 - https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.ichatclient?view=net-9.0-pp
@@ -1756,6 +1757,8 @@ private const int MAX_WAIT_MESSAGES = 6;  // Try 5 or 7 if issues persist
 
 ### Workflow Pattern (Fan-Out/Fan-In)
 
+**Official Pattern:** This implements Microsoft's [Concurrent Orchestration](https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/concurrent?pivots=programming-language-csharp) pattern.
+
 ```
 User Query → ResearchWorkflow.ExecuteAsync()
     ↓
@@ -1810,6 +1813,7 @@ Aggregated Response
 ### Official Documentation
 
 - **Microsoft Agent Framework:** https://learn.microsoft.com/en-us/agent-framework/
+- **Concurrent Orchestration (Fan-Out/Fan-In):** https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/concurrent?pivots=programming-language-csharp
 - **Run Agent Tutorial:** https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
 - **Using Agents in Workflows:** https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/using-agents?pivots=programming-language-csharp
 - **IChatClient API:** https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.ichatclient?view=net-9.0-pp
