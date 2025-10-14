@@ -894,8 +894,9 @@ internal sealed class ConcurrentAggregationExecutor() :
 This orchestrates the concurrent agents and maintains conversation history.
 
 **Official Documentation:**
-- https://learn.microsoft.com/en-us/agent-framework/tutorials/workflows/simple-sequential-workflow
-- https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
+- https://learn.microsoft.com/en-us/agent-framework/user-guide/agents/agent-memory (Agent Memory - Chat History Storage)
+- https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/multi-turn-conversation (Multi-Turn Conversations)
+- https://learn.microsoft.com/en-us/agent-framework/tutorials/workflows/simple-sequential-workflow (Workflow Patterns)
 
 ```csharp
 using System;
@@ -1814,6 +1815,8 @@ Aggregated Response
 
 - **Microsoft Agent Framework:** https://learn.microsoft.com/en-us/agent-framework/
 - **Concurrent Orchestration (Fan-Out/Fan-In):** https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/concurrent?pivots=programming-language-csharp
+- **Agent Memory (Session/Chat History):** https://learn.microsoft.com/en-us/agent-framework/user-guide/agents/agent-memory
+- **Multi-Turn Conversations:** https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/multi-turn-conversation
 - **Run Agent Tutorial:** https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/run-agent?pivots=programming-language-csharp
 - **Using Agents in Workflows:** https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/using-agents?pivots=programming-language-csharp
 - **IChatClient API:** https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.ichatclient?view=net-9.0-pp
