@@ -896,7 +896,7 @@ This orchestrates the concurrent agents and maintains conversation history.
 **Official Documentation:**
 - https://learn.microsoft.com/en-us/agent-framework/user-guide/agents/agent-memory (Agent Memory - Chat History Storage)
 - https://learn.microsoft.com/en-us/agent-framework/tutorials/agents/multi-turn-conversation (Multi-Turn Conversations)
-- https://learn.microsoft.com/en-us/agent-framework/tutorials/workflows/simple-sequential-workflow (Workflow Patterns)
+- https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/concurrent?pivots=programming-language-csharp (Concurrent Orchestration Pattern)
 
 ```csharp
 using System;
